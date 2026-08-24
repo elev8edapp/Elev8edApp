@@ -36,12 +36,12 @@
 
 export const WAITLIST = {
   /** The long ID from the form's share URL (step 4). */
-  formId: 'PASTE_YOUR_FORM_ID_HERE',
+  formId: '1FAIpQLSek8d2ODJVB3o0UFk73et0egdifPCajnKJPFRiDweF_jA_5ng',
 
   /** The `entry.NNNNNNN` field names from the pre-filled link (step 5). */
   entries: {
-    email: 'entry.PASTE_EMAIL_ENTRY_ID',
-    device: 'entry.PASTE_DEVICE_ENTRY_ID'
+    email: 'entry.747072356',
+    device: 'entry.236146705'
   }
 };
 
