@@ -1,26 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import Landing from './Landing';
-import AndroidBeta from './AndroidBeta';
 import './index.css';
 
-function App() {
-  const [currentPage, setCurrentPage] = useState('landing');
+// Set before the first paint so scroll-reveal elements never flash in and out.
+// Visitors without JS never get this class, and therefore never get hidden content.
+document.documentElement.classList.add('reveal-ready');
 
-  const navigateToAndroidBeta = () => {
-    setCurrentPage('android-beta');
-  };
-
-  const navigateToLanding = () => {
-    setCurrentPage('landing');
-  };
-
-  // Pass navigation functions to components via props or context
-  if (currentPage === 'android-beta') {
-    return <AndroidBeta onNavigateHome={navigateToLanding} />;
-  }
-
-  return <Landing onNavigateToAndroidBeta={navigateToAndroidBeta} />;
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <Landing />
+  </React.StrictMode>
+);

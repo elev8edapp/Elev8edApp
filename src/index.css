@@ -1,3 +1,127 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette lives in tailwind.config.js; these are the few values that CSS
+       and arbitrary-value utilities need to reference by name. */
+    --brand-green: #09F95B;
+    --brand-green-glow: rgba(9, 249, 91, 0.28);
+    --brand-green-glow-soft: rgba(9, 249, 91, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    background-color: #000;
+    color: #fff;
+  }
+
+  body {
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevents the hero glows from creating a horizontal scrollbar */
+    overflow-x: hidden;
+  }
+
+  /* A visible, on-brand focus ring for keyboard users everywhere */
+  :focus-visible {
+    outline: 2px solid var(--brand-green);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--brand-green);
+    color: #000;
+  }
+
+  /* Dark-scheme form controls and scrollbars */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color-scheme: dark;
+  }
+}
+
+/* Declared here rather than in tailwind.config.js on purpose: Tailwind only
+   emits @keyframes for an animation when its `animate-*` utility appears in
+   markup, and this one is referenced by the hand-written rule below instead. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  /* Scroll-reveal: elements start hidden and animate in when observed.
+     `.reveal-ready` is added by JS so no-JS visitors still see content. */
+  .reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  .reveal-ready .reveal.is-visible {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Frosted panel used by cards and the signup box */
+  .glass {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Faint dot grid that gives the black background some texture */
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 40%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 55% at 50% 40%, #000 20%, transparent 78%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #9ca3af 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Respect users who have asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

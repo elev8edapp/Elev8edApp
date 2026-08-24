@@ -1,41 +1,34 @@
 import React from 'react';
 
-const Button = React.forwardRef(({ 
-  className = '', 
-  variant = 'default', 
-  size = 'default', 
-  children, 
-  ...props 
-}, ref) => {
-  const baseStyles = 'inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
-  
-  const variants = {
-    default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-    outline: 'border border-input hover:bg-accent hover:text-accent-foreground',
-    ghost: 'hover:bg-accent hover:text-accent-foreground',
-    link: 'underline-offset-4 hover:underline text-primary'
-  };
-  
-  const sizes = {
-    default: 'h-10 py-2 px-4',
-    sm: 'h-9 px-3 rounded-md',
-    lg: 'h-11 px-8 rounded-md',
-    icon: 'h-10 w-10'
-  };
-  
-  const variantStyles = variants[variant] || variants.default;
-  const sizeStyles = sizes[size] || sizes.default;
-  
-  return (
+const baseStyles =
+  'inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black';
+
+const variants = {
+  brand: 'bg-brand text-black hover:bg-brand-dark hover:shadow-brand-lg',
+  outline: 'border border-white/20 bg-white/5 text-white hover:bg-white/10 hover:border-white/35',
+  ghost: 'text-white/70 hover:text-white hover:bg-white/10',
+  link: 'text-brand underline-offset-4 hover:underline'
+};
+
+const sizes = {
+  sm: 'h-9 rounded-lg px-3.5 text-sm',
+  default: 'h-11 rounded-xl px-5 text-[15px]',
+  lg: 'h-12 rounded-xl px-7 text-base',
+  xl: 'h-14 rounded-2xl px-9 text-lg',
+  icon: 'h-10 w-10 rounded-xl'
+};
+
+const Button = React.forwardRef(
+  ({ className = '', variant = 'brand', size = 'default', children, ...props }, ref) => (
     <button
-      className={`${baseStyles} ${variantStyles} ${sizeStyles} ${className}`}
       ref={ref}
+      className={`${baseStyles} ${variants[variant] || variants.brand} ${sizes[size] || sizes.default} ${className}`}
       {...props}
     >
       {children}
     </button>
-  );
-});
+  )
+);
 
 Button.displayName = 'Button';
 
