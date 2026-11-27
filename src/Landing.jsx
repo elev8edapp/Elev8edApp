@@ -2,74 +2,27 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Reveal from './components/Reveal';
 import WaitlistForm from './components/WaitlistForm';
 import JourneyPath from './components/JourneyPath';
+import {
+  Stage,
+  HabitCard,
+  Results,
+  SwordCard,
+  ShieldCard,
+  SharpenCard,
+  IdentityCard,
+  PlanCard,
+  ReflectCard
+} from './components/AppParts';
 import { readStoredSignup } from './lib/waitlist';
 
 const BASE = import.meta.env.BASE_URL;
-const IMG = `${BASE}img/`;
 const LOGO_SRC = `${BASE}favicon.png`;
 const CLOSE_EMAIL_ID = 'waitlist-email';
 
-/* ElevatedIcon's lines for the four Armour pieces, on a 0–100 grid. */
-const ICON = {
-  helm: 'M26 88L26 40Q26 13 50 12Q74 13 74 40L74 88ZM34 46L66 46M50 46L50 74',
-  chest: 'M38 16L18 24L12 46L28 50L30 78Q50 94 70 78L72 50L88 46L82 24L62 16Q50 30 38 16ZM50 23L50 86',
-  legs: 'M26 14L74 14L78 86L56 86L50 38L44 86L22 86ZM25.4 24L74.6 24M23.7 56L47.8 56M52.2 56L76.3 56',
-  boots: 'M24 12L52 12L52 54Q80 56 86 70L86 86L18 86L20 60ZM23.2 22L52 22M18 78L86 78'
-};
-
-/* The Kit's Identity list, as the Hi-Fi shows it. */
-const ATTRIBUTES = [
-  { icon: 'helm', name: 'Focus', piece: 'Helmet', marks: 5 },
-  { icon: 'chest', name: 'Strength', piece: 'Chestplate', marks: 3 },
-  { icon: 'legs', name: 'Discipline', piece: 'Legs', marks: 8 },
-  { icon: 'boots', name: 'Resilience', piece: 'Boots', marks: 0 }
-];
-
-const SECTIONS = [
-  {
-    title: 'Goals end. The Armour stays.',
-    lede: 'Hit it or miss it. Your marks come with you.',
-    screen: '02-focus.jpg',
-    alt: 'Focus: 25 marks, the Helmet on Plate 3',
-    tilt: -3,
-    flip: true,
-    phase: 'done'
-  },
-  {
-    title: 'Systems over willpower.',
-    lede: 'Each habit gets an if-then, and you set up your space the night before.',
-    screen: '03-environment.jpg',
-    alt: "The Arena at night: tomorrow's environment setup",
-    tilt: 3,
-    phase: 'done'
-  },
-  {
-    title: 'Keep what works. Drop what doesn’t.',
-    lede: 'Every 7 days, Reflect. Then Keep, Adjust or Drop each habit.',
-    screen: '04-iterate.jpg',
-    alt: 'Iterate: Keep, Adjust or Drop each habit for the next Phase',
-    tilt: -3,
-    flip: true,
-    phase: 'done'
-  },
-  {
-    title: 'One Phase at a time.',
-    lede: 'Each Phase you finish moves you across the map.',
-    screen: '05-journey.jpg',
-    alt: "The Journey: your Campaign's Phases on the map",
-    phase: 'current',
-    journey: true
-  },
-  {
-    title: 'Miss a day. Go again.',
-    lede: 'There’s no streak to break. A missed day is something to learn from.',
-    screen: '06-arena.jpg',
-    alt: "The Arena: today's habits",
-    tilt: 3,
-    flip: true,
-    phase: 'ahead',
-    promises: ['No streaks', 'No leaderboards', 'Nothing you write leaves your phone']
-  }
+const NAV = [
+  { href: '#sword', label: 'Sword' },
+  { href: '#kit', label: 'Kit' },
+  { href: '#journey', label: 'Journey' }
 ];
 
 function Brand() {
@@ -81,73 +34,29 @@ function Brand() {
   );
 }
 
-function Phone({ screen, alt, tilt = 0, journey = false }) {
+function Points({ items }) {
   return (
-    <figure
-      className="phone"
-      style={tilt ? { '--tilt': `${tilt}deg` } : undefined}
-      data-journey-phone={journey ? '' : undefined}
-    >
-      <div className="rim">
-        <div className="face">
-          <img
-            className="screen"
-            src={`${IMG}screens/${screen}`}
-            alt={alt}
-            loading="lazy"
-            width="1206"
-            height="2622"
-          />
-          <span className="island" />
+    <dl className="points">
+      {items.map(([name, text]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
         </div>
-      </div>
-    </figure>
+      ))}
+    </dl>
   );
 }
 
-function IdentityCard() {
+function Promises({ items }) {
   return (
-    <div className="identity" role="group" aria-label="Identity, from the Kit">
-      <p className="ov">Identity</p>
-      <ul className="rows">
-        {ATTRIBUTES.map(({ icon, name, piece, marks }) => (
-          <li key={name} className={`arow${marks ? '' : ' dim'}`}>
-            <svg className="ico" viewBox="0 0 100 100" aria-hidden="true">
-              <path
-                d={ICON[icon]}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="6.8"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span className="names">
-              <span className="nm">{name}</span>
-              <span className="sub">{piece}</span>
-            </span>
-            <span className="pips" aria-hidden="true">
-              {Array.from({ length: 10 }, (_, i) => (
-                <i key={i} className={i < marks ? 'lit' : undefined} />
-              ))}
-            </span>
-            <span className="cnt" aria-label={`${marks} marks`}>
-              {marks}
-            </span>
-            <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
-              <path
-                d="M4.5 2.5L8 6l-3.5 3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="promises">
+      {items.map((promise) => (
+        <li key={promise}>
+          <span className="tick" aria-hidden="true" />
+          {promise}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -183,7 +92,7 @@ export default function Landing() {
   );
 
   return (
-    <div className="page" style={{ '--mtn': `url("${IMG}mountains.jpg")` }}>
+    <div className="page" style={{ '--mtn': `url("${BASE}img/mountains.jpg")` }}>
       <div className="dots" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <JourneyPath />
@@ -191,6 +100,13 @@ export default function Landing() {
       <header className="nav" data-scrolled={isScrolled}>
         <div className="wrap nav-in">
           <Brand />
+          <nav className="nav-links" aria-label="Sections">
+            {NAV.map(({ href, label }) => (
+              <a key={href} href={href}>
+                {label}
+              </a>
+            ))}
+          </nav>
           <a className="btn btn-primary btn-sm" href="#join" onClick={scrollToWaitlist}>
             {signup ? 'You’re on the list' : 'Join the waitlist'}
           </a>
@@ -198,85 +114,126 @@ export default function Landing() {
       </header>
 
       <main id="top">
-        {/* ── Hero ─────────────────────────────────────────────────────── */}
+        {/* ── The Arena: where it all connects ─────────────────────────── */}
         <section className="hero" data-phase="origin">
           <div className="mountains hero-mtn" aria-hidden="true" />
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
+          <div className="wrap split-grid">
+            <div className="copy">
+              <p className="ov eyebrow">The Arena</p>
               <h1 className="display h1">
                 <span className="line">Forge who</span>
                 <span className="line">
                   <span className="box">You</span> are.
                 </span>
               </h1>
-              <p className="lede">Whatever the goal, every habit you finish forges your Armour.</p>
+              <p className="lede">
+                Finish a habit in the Arena. It sharpens your Sword, forges your Armour and moves your
+                Journey forward.
+              </p>
               <WaitlistForm signup={signup} onJoined={setSignup} />
             </div>
 
-            <div className="hero-art">
+            <div className="art">
               <div className="glow" aria-hidden="true" />
-              <img
-                className="knight"
-                src={`${IMG}knight.png`}
-                alt="The Knight you forge in Elevated, in full armour"
-                width="714"
-                height="1756"
-              />
-              <IdentityCard />
+              <Stage className="stage-arena" screen="arena.jpg" alt="The Arena: today's habits, under the Coaching card">
+                <div className="col-arena">
+                  <HabitCard />
+                  <Results />
+                </div>
+              </Stage>
             </div>
           </div>
         </section>
 
-        {/* ── The five ideas, one Phase each ──────────────────────────── */}
-        {SECTIONS.map((section) => (
-          <section
-            key={section.title}
-            className={`feature${section.flip ? ' flip' : ''}`}
-            data-phase={section.phase}
-          >
-            {section.journey && <div className="mountains feature-mtn" aria-hidden="true" />}
-            <div className="wrap feature-grid">
-              <Reveal className="copy">
-                <h2 className="display h2">{section.title}</h2>
-                <p className="lede">{section.lede}</p>
-                {section.promises && (
-                  <ul className="promises">
-                    {section.promises.map((promise) => (
-                      <li key={promise}>
-                        <span className="tick" aria-hidden="true" />
-                        {promise}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </Reveal>
+        {/* ── The Sword ────────────────────────────────────────────────── */}
+        <section className="feature" id="sword" data-phase="done">
+          <div className="wrap split-grid">
+            <Reveal className="copy">
+              <p className="ov eyebrow">The Sword</p>
+              <h2 className="display h2">Your Sword is your focus.</h2>
+              <p className="lede">
+                It’s the difference between doing what you say you’ll do and not doing it. It runs on two
+                things.
+              </p>
+              <Points
+                items={[
+                  ['Dopamine', 'Drops while you’re in the apps that pull you hardest. Comes back when you’re off your phone.'],
+                  ['Willpower', 'Grows every time you do the hard thing.'],
+                  ['Shield', 'A pause before those apps open. Choose not to, and you earn focus back.'],
+                  ['Sharpen', 'Stuck scrolling? Put the phone down for 10 or 20 minutes and reset.']
+                ]}
+              />
+            </Reveal>
 
-              <Reveal className="art" delay={120}>
-                {!section.journey && <div className="glow" aria-hidden="true" />}
-                {section.promises ? (
-                  <div className="arena">
-                    <Phone screen={section.screen} alt={section.alt} tilt={section.tilt} />
-                    <img
-                      className="done-card"
-                      src={`${IMG}habit-done.png`}
-                      alt="Logging a habit: Wake at 6:15 done. Did the system help today?"
-                      loading="lazy"
-                      width="1206"
-                      height="1098"
-                    />
-                  </div>
-                ) : (
-                  <Phone
-                    screen={section.screen}
-                    alt={section.alt}
-                    tilt={section.tilt}
-                    journey={section.journey}
-                  />
-                )}
-              </Reveal>
+            <div className="art">
+              <div className="glow" aria-hidden="true" />
+              <Stage className="stage-sword">
+                <SwordCard />
+                <ShieldCard />
+                <SharpenCard />
+              </Stage>
             </div>
-          </section>
-        ))}
+          </div>
+        </section>
+
+        {/* ── The Kit ──────────────────────────────────────────────────── */}
+        <section className="feature flip" id="kit" data-phase="done">
+          <div className="wrap split-grid">
+            <Reveal className="copy">
+              <p className="ov eyebrow">The Kit</p>
+              <h2 className="display h2">Your Armour is who you’re becoming.</h2>
+              <p className="lede">
+                What you do now mirrors who you believe you are. Choose the traits of the person you want to
+                become. Every habit adds a mark, and every 10 marks forge a new plate.
+              </p>
+              <Promises items={['Marks only add up', 'A bad week takes nothing away']} />
+            </Reveal>
+
+            <div className="art">
+              <div className="glow" aria-hidden="true" />
+              <Stage className="stage-kit" screen="kit.jpg" alt="The Kit: the Helmet, with Clarity, Strength, Discipline and the Sword">
+                <IdentityCard />
+              </Stage>
+            </div>
+          </div>
+        </section>
+
+        {/* ── The Journey ──────────────────────────────────────────────── */}
+        <section className="feature" id="journey" data-phase="current">
+          <div className="mountains feature-mtn" aria-hidden="true" />
+          <div className="wrap split-grid">
+            <Reveal className="copy">
+              <p className="ov eyebrow">The Journey</p>
+              <h2 className="display h2">Your system takes you there.</h2>
+              <p className="lede">
+                Set a flag for where you’re heading. Then build the system that gets you there, one habit at a
+                time.
+              </p>
+              <Points
+                items={[
+                  ['If-then', 'Know exactly how to get back on when you slip.'],
+                  ['Setup', 'Get ready the night before, so the habit is easy to start.'],
+                  ['Reflect', 'Every 7 days, keep what works and change what doesn’t.']
+                ]}
+              />
+              <Promises items={['No streaks to break', 'No leaderboards']} />
+            </Reveal>
+
+            <div className="art">
+              <Stage
+                className="stage-journey"
+                screen="journey.jpg"
+                alt="The Journey: the campaign objective, Cut my screen time in half, and Phase 02 on the map"
+                journey
+              >
+                <div className="col-journey">
+                  <PlanCard />
+                  <ReflectCard />
+                </div>
+              </Stage>
+            </div>
+          </div>
+        </section>
 
         {/* ── Closing call to action ───────────────────────────────────── */}
         <section className="close" id="join" data-phase="ahead">

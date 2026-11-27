@@ -100,8 +100,17 @@ input:focus-visible + .chip { outline: 1.5px solid var(--g50); outline-offset: 3
 .logo { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--b-default); object-fit: cover; }
 .word { font-size: 15px; letter-spacing: .06em; line-height: 1; }
 
+/* ---------- Nav: section links on wide screens ---------- */
+.nav-in { position: relative; }
+.nav-links { display: none; }
+@media (min-width: 900px) {
+  .nav-links { display: flex; gap: 32px; position: absolute; left: 50%; translate: -50% 0; }
+  .nav-links a { font-size: 15px; font-weight: 600; color: var(--text2); transition: color .15s; }
+  .nav-links a:hover { color: var(--text); }
+}
+
 /* ---------- Phone: the App Store device ---------- */
-.phone { --pw: 280px; position: relative; width: var(--pw); margin: 0; transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 24px 50px rgba(0, 0, 0, .75)); z-index: 2; }
+.phone { --pw: 280px; position: relative; width: var(--pw); margin: 0; filter: drop-shadow(0 24px 50px rgba(0, 0, 0, .75)); z-index: 1; }
 .rim { padding: calc(var(--pw) * .0071); border-radius: calc(var(--pw) * .172); background: linear-gradient(90deg, #5c5c5c 0, #212121 6%, #2b2b2b 50%, #1f1f1f 94%, #545454 100%); }
 .face { position: relative; padding: calc(var(--pw) * .0189); border-radius: calc(var(--pw) * .165); background: #050505; }
 .screen { width: 100%; aspect-ratio: 402 / 874; object-fit: cover; object-position: top; border-radius: calc(var(--pw) * .146); background: #000; }
@@ -110,55 +119,135 @@ input:focus-visible + .chip { outline: 1.5px solid var(--g50); outline-offset: 3
 .phone::before { left: calc(var(--pw) * -.006); top: 25%; height: 15%; box-shadow: 0 calc(var(--pw) * -.25) 0 #2B2B2B; }
 .phone::after { right: calc(var(--pw) * -.006); top: 29%; height: 11%; }
 
-/* ---------- Hero: the Knight alone, with the Kit's Identity card in front of his legs ---------- */
-.hero { position: relative; padding-top: 104px; padding-bottom: 72px; overflow: hidden; }
+/* ---------- Sections: copy first, then the app (two columns on wide screens) ---------- */
+section[id] { scroll-margin-top: 72px; }
+.eyebrow { margin-bottom: 14px; }
+.hero { position: relative; padding-top: 104px; padding-bottom: 88px; overflow: hidden; }
 .hero-mtn { bottom: -40px; height: 72%; }
-.hero-grid { position: relative; z-index: 1; display: grid; gap: 56px; }
-.hero-art { --kw: min(228px, 58vw); --kh: calc(var(--kw) * 2.459); position: relative; justify-self: center; width: min(100%, 360px); height: calc(var(--kh) * .64 + 262px); }
-.hero-art .glow { width: calc(var(--kw) * 3.2); height: calc(var(--kw) * 3.2); left: 50%; top: calc(var(--kh) * .3); translate: -50% -50%; }
-.knight { position: absolute; left: 50%; top: 0; width: var(--kw); translate: -50% 0; }
-.identity { position: absolute; z-index: 2; left: 50%; top: calc(var(--kh) * .64); translate: -50% 0; width: min(100%, 344px);
-  padding: 16px 16px 8px 18px; border-radius: 24px; background: var(--surface); border: 1px solid var(--b-subtle); box-shadow: 0 16px 40px -8px rgba(0, 0, 0, .6); }
+.feature { position: relative; padding-block: clamp(80px, 12vh, 140px); overflow-x: clip; }
+.feature-mtn { top: 8%; height: 84%; }
+.split-grid { position: relative; z-index: 1; display: grid; gap: 52px; align-items: center; }
+.art { position: relative; justify-self: center; display: grid; place-items: center; width: 100%; }
+.art .glow { width: 720px; height: 720px; left: 50%; top: 50%; translate: -50% -50%; }
+@media (min-width: 900px) {
+  .hero { min-height: min(100svh, 1000px); display: grid; align-items: center; padding-bottom: 64px; }
+  .split-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 112px); }
+  .flip .copy { order: 2; }
+  .copy { max-width: 520px; }
+}
+
+.points { margin-top: 28px; display: grid; max-width: 440px; }
+.points div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding-block: 14px; border-top: 1px solid var(--b-subtle); }
+.points dt { font-size: 15px; line-height: 21px; font-weight: 600; }
+.points dd { color: var(--text2); font-size: 15px; line-height: 21px; }
+.promises { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.promises li { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 22px; font-weight: 600; }
+
+/* ---------- Stage: a phone with parts of the app pulled out over it ---------- */
+.stage { --pw: min(236px, 60vw); position: relative; width: var(--pw); margin-inline: auto; }
+.stage .phone { --pw: inherit; }
+@media (min-width: 900px) { .stage { --pw: clamp(244px, 21vw, 276px); } }
+
+.card { background: var(--surface); border: 1px solid var(--b-default); border-radius: 22px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .9); }
+.card-t { font-size: 16px; line-height: 21px; font-weight: 600; margin-top: 6px; text-wrap: pretty; }
+.ico-s { flex: none; width: 14px; height: 14px; color: var(--g50); }
+
+/* The moment each Stage plays when it scrolls in. The finished state is the default,
+   so visitors without JS (no .reveal-ready) see it as it ends. */
+.pop { transition: opacity .7s var(--arrive), transform .7s var(--arrive); transition-delay: var(--d, 0ms); }
+.reveal-ready .stage:not([data-live]) .pop { opacity: 0; transform: translateY(14px); }
+
+/* Arena: the habit card ticks itself done, then what it did lands in three places */
+.stage-arena { margin-bottom: 48px; }
+.col-arena { position: absolute; z-index: 3; left: calc(var(--pw) * -.16); right: calc(var(--pw) * -.16); top: 68%; display: flex; flex-direction: column; gap: 10px; }
+.habit { display: flex; align-items: center; gap: 14px; padding: 16px; }
+.check { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--white); background: var(--white); display: grid; place-items: center;
+  transition: background-color .25s, border-color .25s; transition-delay: 650ms; }
+.check::after { content: ""; width: 12px; height: 6px; margin-top: -3px; border-left: 2.4px solid #000; border-bottom: 2.4px solid #000; transform: rotate(-45deg);
+  transition: transform .4s var(--arrive) 700ms; }
+.reveal-ready .stage:not([data-live]) .check { background: transparent; border-color: var(--g500); }
+.reveal-ready .stage:not([data-live]) .check::after { transform: rotate(-45deg) scale(0); }
+.habit-t { display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 21px; font-weight: 600; text-wrap: pretty; }
+.habit-s { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--text3); }
+.results { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.results li { transition: opacity .6s var(--arrive), transform .6s var(--arrive); transition-delay: var(--d); }
+.reveal-ready .stage:not([data-live]) .results li { opacity: 0; transform: translateY(10px); }
+.res { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 12px 13px; border-radius: 18px; transition: border-color .15s; }
+.res:hover { border-color: var(--b-strong); }
+.res-top { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.res-part { letter-spacing: .4px; }
+.res-gain { font-size: 14px; line-height: 18px; font-weight: 600; }
+
+/* Sword: no phone yet, just the Sword's own cards, stacked */
+.stage-sword { width: min(100%, 360px); display: flex; flex-direction: column; }
+.sword-card { position: relative; z-index: 1; padding: 20px 20px 22px; }
+.sword-head { display: flex; align-items: center; justify-content: space-between; }
+.sharp { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+.sharp-n { min-width: 2ch; font-family: var(--display); font-weight: 900; font-stretch: 125%; font-variation-settings: "wdth" 132, "wght" 1000; font-size: 64px; line-height: .9; font-variant-numeric: tabular-nums; }
+.sharp-l { font-size: 15px; font-weight: 600; color: var(--text2); }
+.slant { display: flex; gap: 3px; }
+.slant i { width: 4px; height: 16px; border-radius: 1px; background: var(--high); transform: skewX(-18deg); }
+.slant i.lit { background: var(--g50); }
+.sword-card .slant { gap: 6px; margin-top: 16px; }
+.sword-card .slant i { flex: 1; height: 22px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.split > div { padding: 12px 14px 14px; border-radius: 16px; background: var(--raised); }
+.split-n { margin-top: 4px; font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar { position: relative; display: block; height: 4px; margin-top: 10px; border-radius: 2px; background: var(--high); overflow: hidden; }
+.bar::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) * 100%); border-radius: inherit; background: var(--g50); transition: width 1s var(--arrive) 300ms; }
+.reveal-ready .stage:not([data-live]) .bar::after { width: 0; }
+.shield { position: relative; z-index: 2; width: 90%; margin-top: -8px; padding: 16px; rotate: -2deg; }
+.sharpen { position: relative; z-index: 3; width: 90%; align-self: flex-end; margin-top: -8px; padding: 16px; rotate: 2deg; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.b { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.b-solid { background: var(--white); color: #000; }
+.b-solid em { font-style: normal; color: var(--g600); }
+.b-line { border: 1px solid var(--b-default); color: var(--text2); }
+.seg { display: flex; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: var(--raised); }
+.seg span { flex: 1; display: grid; place-items: center; height: 32px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text2); white-space: nowrap; }
+.seg span.on { background: var(--white); color: #000; }
+
+/* Kit: the Identity card lifts off the screen, and Clarity gets its fifth mark */
+.stage-kit { margin-bottom: 48px; }
+.idcard { position: absolute; z-index: 3; left: calc(var(--pw) * -.14); right: calc(var(--pw) * -.14); top: 52%; padding: 16px 14px 6px 16px; }
 .rows { list-style: none; margin-top: 6px; }
 .arow { display: flex; align-items: center; gap: 12px; height: 48px; }
-.arow.dim { opacity: .45; }
+.arow.sel { margin: 0 -14px 0 -16px; padding: 0 14px 0 16px; background: var(--raised); }
 .arow .ico { flex: none; width: 22px; height: 22px; color: var(--g50); }
 .names { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .nm { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: .01em; }
 .sub { font-size: 11px; line-height: 13px; font-weight: 500; color: var(--text3); }
 .pips { display: flex; gap: 3px; }
 .pips i { width: 4px; height: 16px; border-radius: 1px; background: var(--high); }
-.pips i.lit { background: var(--g50); }
+.pips i.lit, .pips i.new { background: var(--g50); }
+.pips i.new { transition: background-color .3s 750ms; }
+.reveal-ready .stage:not([data-live]) .pips i.new { background: var(--high); }
 .cnt { width: 22px; text-align: right; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.chev { flex: none; width: 12px; height: 12px; color: var(--text3); }
-@media (min-width: 900px) {
-  .hero { min-height: min(100svh, 980px); display: grid; align-items: center; padding-top: 96px; padding-bottom: 40px; }
-  .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: 40px; }
-  .hero-art { --kw: clamp(236px, 30vh, 300px); width: 380px; }
-}
+.swap { position: relative; }
+.swap span { transition: opacity .25s 750ms; }
+.swap .was { position: absolute; right: 0; opacity: 0; }
+.reveal-ready .stage:not([data-live]) .swap .was { opacity: 1; }
+.reveal-ready .stage:not([data-live]) .swap .now { opacity: 0; }
+.ov-gap { margin-top: 14px; }
+.mark-tag { position: absolute; right: 14px; top: -14px; padding: 5px 11px; border-radius: 999px; background: var(--white); color: #000; font-size: 13px; line-height: 16px; font-weight: 700;
+  transition: opacity .4s 800ms, transform .6s var(--arrive) 800ms; }
+.reveal-ready .stage:not([data-live]) .mark-tag { opacity: 0; transform: translateY(8px); }
 
-/* ---------- Feature sections ---------- */
-.feature { position: relative; padding-block: clamp(88px, 13vh, 150px); overflow-x: clip; }
-.feature-grid { position: relative; z-index: 1; display: grid; gap: 56px; align-items: center; }
-.art { position: relative; justify-self: center; display: grid; place-items: center; }
-.art .glow { width: 760px; height: 760px; left: 50%; top: 50%; translate: -50% -50%; }
-.art .phone { --pw: min(264px, 68vw); }
-.feature-mtn { top: 8%; height: 84%; }
-@media (min-width: 900px) {
-  .feature-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 112px); }
-  .flip .copy { order: 2; }
-  .art .phone { --pw: clamp(240px, 22vw, 284px); }
-  .copy { max-width: 520px; }
-}
-
-/* The habit done card, pulled out of the Arena phone */
-.arena { position: relative; --pw: min(264px, 68vw); }
-.done-card { position: absolute; z-index: 3; width: calc(var(--pw) * 1.08); right: calc(var(--pw) * -.12); bottom: 14%; rotate: 3deg;
-  border-radius: calc(var(--pw) * .075); overflow: hidden; background: #000; border: 1px solid var(--b-subtle); box-shadow: 0 30px 70px rgba(0, 0, 0, .8); }
-@media (min-width: 900px) { .arena { --pw: clamp(240px, 22vw, 284px); } .done-card { right: calc(var(--pw) * -.24); } }
-
-.promises { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
-.promises li { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 22px; font-weight: 600; }
+/* Journey: a habit's if-then and setup, and the weekly Reflect */
+.stage-journey { margin-bottom: 224px; }
+@media (min-width: 900px) { .stage-journey { margin-bottom: 170px; } }
+.col-journey { position: absolute; z-index: 3; left: calc(var(--pw) * -.16); right: calc(var(--pw) * -.16); top: 62%; display: flex; flex-direction: column; gap: 10px; }
+.plan { width: 94%; padding: 16px; rotate: -1.5deg; }
+.plan dl { display: grid; gap: 10px; margin-top: 12px; }
+.plan dd { margin-top: 3px; font-size: 14px; line-height: 19px; color: var(--text2); }
+.reflect { width: 94%; align-self: flex-end; padding: 16px; rotate: 1.5deg; }
+.reflect ul { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+.reflect li { display: grid; gap: 6px; }
+.rf-h { font-size: 14px; line-height: 19px; font-weight: 600; }
+.seg-sm { margin-top: 0; }
+.seg-sm span { height: 28px; font-size: 12px; }
+.seg span.pick { background: var(--white); color: #000; transition: background-color .3s ease var(--d2), color .3s ease var(--d2); }
+.reveal-ready .stage:not([data-live]) .seg span.pick { background: transparent; color: var(--text2); }
 
 /* ---------- Close and footer ---------- */
 .close { position: relative; padding-block: clamp(110px, 18vh, 190px); text-align: center; overflow: hidden; }
@@ -185,4 +274,5 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--b-subtle); 
   .reveal-ready .reveal { opacity: 1; }
   .reveal-ready .reveal.is-visible { animation: none; }
   .btn, .chip, .input, .nav { transition: none; }
+  .stage *, .stage *::after { transition: none !important; }
 }
