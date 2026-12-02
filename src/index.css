@@ -87,6 +87,7 @@ input:focus-visible + .chip { outline: 1.5px solid var(--g50); outline-offset: 3
 .joined-t { font-weight: 600; font-size: 17px; line-height: 22px; }
 .joined-b { color: var(--text2); font-size: 15px; line-height: 20px; margin-top: 2px; }
 .joined-b b { color: var(--text); font-weight: 600; }
+.joined-cta { margin-top: 14px; }
 .tick { flex: none; width: 18px; height: 18px; border-radius: 5px; background: var(--white); display: grid; place-items: center; }
 .tick::after { content: ""; width: 9px; height: 5px; margin-top: -2px; border-left: 2px solid #000; border-bottom: 2px solid #000; transform: rotate(-45deg); }
 .tick.lg { width: 24px; height: 24px; border-radius: 7px; }

@@ -14,6 +14,7 @@ import {
   ReflectCard
 } from './components/AppParts';
 import { readStoredSignup } from './lib/waitlist';
+import { TESTFLIGHT_URL } from './config';
 
 const BASE = import.meta.env.BASE_URL;
 const LOGO_SRC = `${BASE}favicon.png`;
@@ -107,9 +108,15 @@ export default function Landing() {
               </a>
             ))}
           </nav>
-          <a className="btn btn-primary btn-sm" href="#join" onClick={scrollToWaitlist}>
-            {signup ? 'You’re on the list' : 'Join the waitlist'}
-          </a>
+          {signup?.device === 'iOS' ? (
+            <a className="btn btn-primary btn-sm" href={TESTFLIGHT_URL} target="_blank" rel="noopener">
+              Open TestFlight
+            </a>
+          ) : (
+            <a className="btn btn-primary btn-sm" href="#join" onClick={scrollToWaitlist}>
+              {signup ? 'You’re on the list' : 'Join the beta'}
+            </a>
+          )}
         </div>
       </header>
 
@@ -240,7 +247,10 @@ export default function Landing() {
           <div className="mountains close-mtn" aria-hidden="true" />
           <Reveal className="wrap close-in">
             <h2 className="display h2">Start forging.</h2>
-            <p className="lede">Join the waitlist and we&rsquo;ll email you when the beta opens on your phone.</p>
+            <p className="lede">
+              The iPhone beta is open now. Leave your email and you&rsquo;ll get the TestFlight link straight
+              away. On Android, we&rsquo;ll email you when it opens.
+            </p>
             <WaitlistForm signup={signup} onJoined={setSignup} emailInputId={CLOSE_EMAIL_ID} />
           </Reveal>
         </section>

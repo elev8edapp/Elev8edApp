@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useState } from 'react';
-import { DEVICES } from '../config';
+import { DEVICES, TESTFLIGHT_URL } from '../config';
 import {
   detectDevice,
   isValidEmail,
@@ -14,7 +14,8 @@ const DEVICE_NAME = {
 };
 
 /**
- * Email + phone capture. `signup` and `onJoined` are owned by the page so
+ * Email + phone capture. iPhone is in beta on TestFlight, so an iPhone sign-up
+ * gets the TestFlight link as soon as the email is in; Android joins the waitlist. `signup` and `onJoined` are owned by the page so
  * that every instance of this form switches to the confirmed state together.
  */
 export default function WaitlistForm({ signup, onJoined, emailInputId }) {
@@ -78,6 +79,23 @@ export default function WaitlistForm({ signup, onJoined, emailInputId }) {
     }
   };
 
+  if (signup?.device === 'iOS') {
+    return (
+      <div className="joined" role="status" aria-live="polite">
+        <span className="tick lg" aria-hidden="true" />
+        <div>
+          <p className="joined-t">You&rsquo;re in the beta</p>
+          <p className="joined-b">
+            Open the link on your iPhone. If it asks for TestFlight, install that from the App Store first.
+          </p>
+          <a className="btn btn-primary btn-sm joined-cta" href={TESTFLIGHT_URL} target="_blank" rel="noopener">
+            Open TestFlight
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   if (signup) {
     return (
       <div className="joined" role="status" aria-live="polite">
@@ -120,7 +138,7 @@ export default function WaitlistForm({ signup, onJoined, emailInputId }) {
           }}
         />
         <button className="btn btn-primary" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Joining…' : 'Join the waitlist'}
+          {isSubmitting ? 'Joining…' : device === 'iOS' ? 'Get the beta' : 'Join the waitlist'}
         </button>
       </div>
 

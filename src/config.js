@@ -45,6 +45,9 @@ export const WAITLIST = {
   }
 };
 
+/** The public iPhone beta. iPhone sign-ups get this link straight after giving their email. */
+export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/qNGEcJa9';
+
 /** The two platform choices offered on the site. */
 export const DEVICES = ['iOS', 'Android'];
 
